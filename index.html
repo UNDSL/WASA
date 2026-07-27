@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WASA Demo Website</title>
+  <style>
+    :root{--teal:#009db0;--cyan:#08b7ca;--navy:#06111f;--red:#d90e08}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#071521;background:#f6f7f8}a{color:inherit;text-decoration:none}button,input{font:inherit}
+    header{height:108px;padding:14px 3.5%;display:flex;align-items:center;justify-content:space-between;background:#fff;position:relative;z-index:20}
+    .logo{width:170px;height:68px;position:relative;display:block;transform:skew(-6deg)}.logo-word{background:var(--teal);color:#fff;border:6px solid #fff;box-shadow:0 5px 0 #272727;border-radius:9px;font-size:35px;line-height:55px;font-style:italic;font-weight:900;padding:0 15px;letter-spacing:-4px}.logo-drop{position:absolute;left:-8px;top:7px;z-index:2;color:#05aabb;font-size:34px;-webkit-text-stroke:4px #fff}
+    nav{display:flex;align-items:center;gap:clamp(18px,3vw,50px);color:#008fa7;font-size:17px}nav>a,.menu>button{white-space:nowrap}.home{font-size:33px;font-weight:bold}.menu{position:relative}.menu>button{border:0;background:transparent;color:inherit;cursor:pointer;padding:25px 0}.menu button span{margin-left:9px}.dropdown{display:none;position:absolute;top:62px;left:-18px;width:235px;background:#fff;padding:10px;border-radius:0 0 14px 14px;box-shadow:0 12px 25px #001a2630}.dropdown a{display:block;padding:10px 12px;border-radius:8px;font-size:15px}.dropdown a:hover{background:#e9f9fb}.menu:hover .dropdown,.menu:focus-within .dropdown{display:block}.mobile{display:none;border:0;background:var(--teal);color:#fff;width:46px;height:46px;border-radius:9px;font-size:25px}
+    .alerts{min-height:110px;background:var(--teal);display:flex;justify-content:center;align-items:center;gap:60px;padding:20px;box-shadow:0 12px 22px #07172945}.alerts a{min-width:328px;text-align:center;padding:25px 20px;color:#fff;font-weight:700;font-size:18px;background:linear-gradient(#ea4b36,#d80605);border-radius:14px;transition:.2s}.alerts a:hover{transform:translateY(-3px)}
+    .hero{min-height:555px;background:radial-gradient(circle at 20% 120%,#00314a55,transparent 42%),var(--navy);color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;padding:70px 4.2%}.eyebrow{color:#00b9d0;text-transform:uppercase;letter-spacing:6px;font-size:13px;font-weight:700}.eyebrow i{display:inline-block;width:34px;height:3px;background:#00b9d0;margin-right:15px;vertical-align:middle}.hero h1{font-size:clamp(58px,5vw,92px);line-height:.95;letter-spacing:-3px;margin:40px 0 26px}.hero h1 em{color:#02b3c8;font-style:normal}.hero-copy>p:last-child{color:#aab4bd;font-size:21px;line-height:1.75}.hero-copy strong{color:#fff}.reset{border:1px solid #0e4150;background:#0d1725;border-radius:24px;padding:42px 50px;min-height:372px;display:flex;flex-direction:column;justify-content:center}.reset ul{padding:0;margin:0 0 32px;list-style:none}.reset li{padding:18px 0 18px 63px;position:relative;font-size:19px;font-weight:600;color:#dce1e6}.reset li:before{content:"✓";position:absolute;left:0;top:7px;width:43px;height:43px;border:1px solid #008ea5;border-radius:50%;display:grid;place-items:center;color:#00c7dc;font-size:22px}.primary{align-self:flex-start;background:var(--cyan);color:#00131f;font-weight:900;letter-spacing:3px;padding:21px 42px;border-radius:13px}
+    .wave{background-color:#e8e8e8;background-image:repeating-radial-gradient(ellipse at 15% 85%,transparent 0 14px,#7c7c7c15 15px 17px)}section h2{margin:0 0 45px;text-align:center;color:#950500;font-size:clamp(34px,3vw,50px)}.updates{padding:50px 3.4% 65px;border-radius:45px 45px 0 0}.update-grid{display:grid;grid-template-columns:repeat(2,minmax(280px,515px));gap:25px}.update{background:#fff;border-radius:20px;overflow:hidden;border-top:11px solid var(--teal);box-shadow:0 12px 24px #0003;transition:.2s}.update:hover{transform:translateY(-6px)}.update img{width:100%;height:275px;object-fit:cover;display:block}.update span{height:88px;display:grid;place-items:center;color:#075cff;font-size:21px}
+    .plant{height:510px;margin:7px 16px;position:relative;overflow:hidden;background:linear-gradient(135deg,#5d8353 0 28%,#aa9a6c 28% 38%,#c2c4c4 38% 70%,#314f50 70%);border-top:7px solid var(--teal);border-bottom:7px solid var(--teal)}.tanks{position:absolute;right:5%;top:16%;width:48%;height:66%;display:flex;gap:7%;transform:perspective(800px) rotateX(15deg)}.tanks i{flex:1;border:18px solid #dedede;border-radius:45%;background:radial-gradient(circle,#162f50 0 25%,#7d92a0 26% 29%,#172b49 30%);box-shadow:0 15px 20px #0005}.plant p{position:absolute;left:7%;bottom:25px;color:#fff;font-size:clamp(32px,4vw,62px);font-style:italic;margin:0;text-shadow:0 2px 8px #000}
+    .payments{padding:28px 2% 45px}.payments h2{font-size:38px}.pay-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.pay{border-radius:14px;overflow:hidden;background:#d7f8fc;box-shadow:0 7px 14px #0004;transition:.2s}.pay:hover{transform:scale(1.018)}.pay img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}.pay div{min-height:130px;padding:15px 24px;text-align:center}.pay h3{font-size:16px;margin:0 0 17px}.pay p{font-size:20px;line-height:1.5;margin:0}
+    .gallery{padding:22px 10px 10px;background:#fff;border-radius:40px 40px 0 0;box-shadow:0 0 15px #0003}.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.gallery figure{position:relative;margin:0;height:285px;overflow:hidden;border-radius:11px;background:#087d92}.gallery img{width:100%;height:100%;object-fit:cover}.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:45px 15px 15px;background:linear-gradient(transparent,#000b);color:#fff;font-weight:700}
+    .partners{padding:55px 5%;text-align:center;background:#fff}.partners p{color:#008ca2;font-weight:800;letter-spacing:4px}.partner-logos{display:flex;flex-wrap:wrap;justify-content:center;gap:55px;margin-top:30px;color:#203747;font-size:21px}
+    footer{color:#fff}.footer{min-height:315px;padding:72px 18%;display:grid;grid-template-columns:repeat(4,1fr);gap:55px;background:radial-gradient(ellipse at 80% -30%,#28def0 0 39%,transparent 39.5%),radial-gradient(ellipse at 20% -40%,#12b4eb 0 47%,transparent 47.5%),linear-gradient(135deg,#1997df,#18d8e6)}.footer h3{font-weight:400;font-size:17px}.footer a{display:block;margin:0 0 13px;font-size:15px}.copy{padding:13px;text-align:center;background:#000;font-size:19px}
+    @media(max-width:1180px){.mobile{display:block}nav{display:none;position:absolute;left:0;right:0;top:108px;background:#fff;padding:20px 5%;flex-direction:column;align-items:flex-start;gap:10px;box-shadow:0 15px 30px #00182430}nav.open{display:flex}.menu>button{padding:8px 0}.dropdown{position:static;box-shadow:none}.hero{grid-template-columns:1fr}.pay-grid{grid-template-columns:repeat(2,1fr)}.footer{padding:70px 8%}}
+    @media(max-width:720px){header{height:92px}.logo{transform:scale(.85) skew(-6deg);transform-origin:left}nav{top:92px}.alerts{flex-direction:column;gap:12px}.alerts a{min-width:0;width:100%;padding:18px}.hero{padding:55px 24px;gap:35px}.hero h1{font-size:55px}.reset{padding:25px 22px}.primary{align-self:stretch;text-align:center;padding:18px 12px}.updates{padding:40px 16px}.update-grid,.pay-grid,.gallery-grid{grid-template-columns:1fr}.plant{height:370px;margin:0}.tanks{width:80%}.pay{display:grid;grid-template-columns:42% 58%}.pay img{height:100%}.gallery figure{height:230px}.footer{grid-template-columns:repeat(2,1fr);padding:55px 7%;gap:30px}}
+  </style>
+</head>
+<body id="top">
+  <header>
+    <a class="logo" href="#top" aria-label="WASA Home"><span class="logo-drop">●</span><span class="logo-word">WASA</span></a>
+    <button class="mobile" id="mobileMenu" aria-label="Toggle navigation">☰</button>
+    <nav id="nav">
+      <a class="home" href="#top">⌂</a>
+      <div class="menu"><button>About Us <span>⌄</span></button><div class="dropdown"><a href="#">Board of Commissioners</a><a href="#">Executive Management</a><a href="#">Organisation Structure</a><a href="#">Our History</a></div></div>
+      <div class="menu"><button>Services <span>⌄</span></button><div class="dropdown"><a href="#">Water</a><a href="#">Wastewater</a><a href="#">Customer Accounts</a><a href="#">Application Forms</a></div></div>
+      <div class="menu"><button>Procurement <span>⌄</span></button><div class="dropdown"><a href="#">Current Tenders</a><a href="#">Supplier Registration</a><a href="#">Procurement Notices</a></div></div>
+      <div class="menu"><button>Media <span>⌄</span></button><div class="dropdown"><a href="#updates">Active Disruptions</a><a href="#updates">Media Releases</a><a href="#gallery">Photo Gallery</a></div></div>
+      <a href="https://customerportal.wasa.gov.tt/">Customer Portal</a><a href="https://www.wasa.gov.tt/WASA_PlumbingInfrastructureApprovals.html">Plumbing Approvals</a><a href="#contact">Contact Us</a>
+    </nav>
+  </header>
+
+  <section class="alerts"><a href="https://www.wasa.gov.tt/WASA_SupplySchedules.html">Temporary Water Supply Schedules</a><a href="https://www.wasa.gov.tt/WASA_Services_Applicationforms.html">Customer Payment Agreement Form</a></section>
+
+  <section class="hero">
+    <div class="hero-copy"><p class="eyebrow"><i></i> WATER &amp; SEWERAGE AUTHORITY</p><h1>Press <em>Reset</em><br>on Your<br>WASA Bill 💧</h1><p>Behind on payments? <strong>No stress. No pressure.</strong><br>Your easy payment plan starts now.</p></div>
+    <div class="reset"><ul><li>Clear your arrears at your own pace</li><li>Set up a manageable payment plan</li><li>Get back on track — your way</li></ul><a class="primary" href="https://www.wasa.gov.tt/wasa_payment_reset.html">◉ &nbsp; START THE RESET</a></div>
+  </section>
+
+  <section class="updates wave" id="updates"><h2>LATEST UPDATES</h2><div class="update-grid">
+    <a class="update" href="https://www.wasa.gov.tt/WASA_Media_ActiveDisruptions.php"><img src="https://www.wasa.gov.tt/Images/LatestUpdate/activeDisruptions-850.jpg" alt="WASA crew repairing a water line"><span>Active Disruptions</span></a>
+    <a class="update" href="https://www.wasa.gov.tt/WASA_Media_MediaRelease.html"><img src="https://www.wasa.gov.tt/Images/LatestUpdate/mediaRelease-850.jpg" alt="Media releases"><span>Media Releases</span></a>
+  </div></section>
+
+  <section class="plant"><div class="tanks"><i></i><i></i><i></i></div><p>TRINCITY WASTEWATER TREATMENT PLANT</p></section>
+
+  <section class="payments wave"><h2>Different Ways To Pay Your Bill</h2><div class="pay-grid">
+    <a class="pay" href="https://customerportal.wasa.gov.tt/"><img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt=""><div><h3>Customer Payment Portal</h3><p>Pay or download your bill online, request truck borne supply and other services</p></div></a>
+    <a class="pay" href="https://www.wasa.gov.tt/WASA_CustomerServiceCentres.html"><img src="https://images.unsplash.com/photo-1534536281715-e28d76689b4d?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt=""><div><h3>Customer Service Centers</h3><p>Visit any one of our nine conveniently located customer service centres</p></div></a>
+    <a class="pay" href="https://www.wasa.gov.tt/WASA_CustomerAccountPayment.html"><img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt=""><div><h3>Third Party Payment</h3><p>Make payments through any one of our payment partners at your convenience</p></div></a>
+    <a class="pay" href="https://play.google.com/store/apps/details?id=com.wasa.app3"><img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt=""><div><h3>WASA Services App</h3><p>Quickly and easily pay your WASA bill on your smart device and much more</p></div></a>
+  </div></section>
+
+  <section class="gallery" id="gallery"><h2>Photo Gallery</h2><div class="gallery-grid">
+    <figure><img src="https://www.wasa.gov.tt/Images/PhotoGallery/Tobago%20Tour.jpg" alt=""><figcaption>Regional Plant and Community Tour, Tobago</figcaption></figure>
+    <figure><img src="https://www.wasa.gov.tt/Images/PhotoGallery/WASA%20Divali%202025MR.jpg" alt=""><figcaption>WASA Divali Celebrations 2025</figcaption></figure>
+    <figure><img src="https://www.wasa.gov.tt/Images/PhotoGallery/WOCC1-MR.jpg" alt=""><figcaption>WOCC Operational</figcaption></figure>
+    <figure><img src="https://www.wasa.gov.tt/Images/PhotoGallery/Charlotteville%20Tobago-MR.jpg" alt=""><figcaption>Charlotteville Tobago</figcaption></figure>
+    <figure><img src="https://www.wasa.gov.tt/Images/PhotoGallery/Emancipation%20Winner-MR.jpg" alt=""><figcaption>WASA Emancipation Queen Show 2025</figcaption></figure>
+    <figure><img src="https://www.wasa.gov.tt/Images/PhotoGallery/Engineering%20students%20from%20UWI%20tour%20the%20Caroni%20Water%20Treatment%20Plant-MR.jpg" alt=""><figcaption>Students tour Caroni WTP</figcaption></figure>
+  </div></section>
+
+  <section class="partners"><p>PAYMENT PARTNERS</p><div class="partner-logos"><strong>RBC</strong><strong>FIRST CITIZENS</strong><strong>REPUBLIC BANK</strong><strong>Scotiabank</strong><strong>WESTERN UNION</strong><strong>LOTTO</strong></div></section>
+
+  <footer id="contact"><div class="footer">
+    <div><h3>About Us</h3><a href="#">Organisation Structure</a><a href="#">Board Of Commissioners</a><a href="#">Executive Management</a><a href="#">Our History</a></div>
+    <div><h3>Services</h3><a href="#">Water</a><a href="#">Wastewater</a><a href="#">Customer Accounts</a><a href="#">Licenses</a><a href="#">Application Forms</a></div>
+    <div><h3>Others</h3><a href="#">Ministry Of Public Utilities</a><a href="#">WASA Plumbing And Infrastructure Approvals</a><a href="#">Regulated Industries Commission</a><a href="#">Adopt A River</a></div>
+    <div><h3>Our Socials</h3><a href="#">◉ &nbsp; WhatsApp</a><a href="#">▣ &nbsp; Facebook</a><a href="#">◎ &nbsp; Instagram</a><a href="#">▶ &nbsp; YouTube</a><a href="#">𝕏 &nbsp; X</a></div>
+  </div><div class="copy">Copyright 2008 Water and Sewerage Authority of Trinidad and Tobago ©</div></footer>
+
+  <script>
+    const nav=document.getElementById("nav"),mobile=document.getElementById("mobileMenu");
+    mobile.addEventListener("click",()=>{nav.classList.toggle("open");mobile.textContent=nav.classList.contains("open")?"×":"☰"});
+  </script>
+</body>
+</html>
